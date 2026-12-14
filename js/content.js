@@ -116,7 +116,7 @@ const CONTENT = {
           title: "AuthBench",
           category: "security",
           tags: ["Python", "PyTorch", "Machine Learning", "Statistics", "LANL", "Anomaly Detection"],
-          desc: "An open harness that evaluates authentication anomaly detectors the way a SOC consumes them: under daily alert budgets and a temporally leak-free protocol, with every red-team campaign given the budget at which it is first detected and every result set against a random ranking and a label-free baseline. Run on the full LANL dataset (1.05B events over 58 days) under the harmonised protocol of Larroche (2026), whose event set it reproduces exactly (369.6M events, 162 red-team campaigns), with eleven detectors and two baselines, from rules and outlier detectors to autoencoders and a reimplementation of the graph detector Euler. 387 automated tests, and CI regenerates every number of the report from the committed run outputs.",
+          desc: "An open harness that evaluates authentication anomaly detectors the way a SOC consumes them: under daily alert budgets and a temporally leak-free protocol, with every red-team campaign given the budget at which it is first detected and every result set against a random ranking and a label-free baseline. Run on the full LANL dataset (1.05B events over 58 days) under the harmonised protocol of Larroche (2026), whose event set it reproduces exactly (369.6M events, 162 red-team campaigns), with ten detectors (eleven configurations) and two baselines, from rules and outlier detectors to autoencoders and a reimplementation of the graph detector Euler. 622 automated tests, and CI regenerates every number of the report from the committed run outputs.",
           link: "https://github.com/SaniAdamou14/AuthBench"
         },
         {
@@ -196,23 +196,24 @@ const CONTENT = {
     research: {
       heading: "Research",
       kicker: "Independent Research",
-      intro: "An independent technical report, published as a preprint. Version 2 (October 2026) is rewritten on the full LANL run of 22 October 2026; the arXiv submission (cs.CR) awaits the endorsement a first-time submitter needs.",
+      intro: "An independent technical report, published as a preprint. Version 3 (December 2026) adds a plan made public before the run, fitting-seed variance and a rerun of the Euler authors' own code; version 2 (October 2026) stays available. The arXiv submission (cs.CR) awaits the endorsement a first-time submitter needs.",
       items: [
         {
           title: "AuthBench: Temporally Leak-Free, Alert-Budget Evaluation of Authentication Anomaly Detectors",
           subtitle: "With a LANL Case Study",
-          status: "Preprint, version 2 (October 2026) - both versions and the code archived on Zenodo (DOI)",
-          desc: "Security operations centres investigate a bounded number of alerts per day, yet anomaly detectors for authentication logs are mostly compared by threshold-free metrics. Under a protocol that reads no label, no detector places an event of any of the 162 red-team campaigns within 10 alerts per day, and the best detects 7 within 500. Ranked by user-day, the graph detector Euler reaches 51.2% of the campaigns at 500 per day - but simply counting how many computers each user touched that day, with no detector at all, reaches 56.8%: the coarser unit measures the fan-out of the compromised accounts. ROC-AUC and AUC-PR do not order the detectors by their campaign budgets; a campaign-weighted average precision does. The report also reruns the Euler authors' own code, which stays close to its published AUC but below half its published average precision with its default configuration, and reconciles both test sets edge by edge; the configuration its authors indicate is the next run. A case study of one intrusion, reported with its limits.",
+          status: "Preprint, version 3 (December 2026) - all versions and the code archived on Zenodo (DOI)",
+          desc: "Security operations centres investigate a bounded number of alerts per day, yet anomaly detectors for authentication logs are mostly compared by threshold-free metrics. Under a protocol that reads no label, no detector places an event of any of the 162 red-team campaigns within 10 alerts per day, and the best detects 6 within 500 (seed 42); over five seeds, two fits (the variational autoencoder and the Euler reimplementation) detect a campaign within 10, at 6 and 9 alerts per day. Ranked by user-day, source rarity reaches 50.6% of the campaigns at 500 per day - but simply counting how many computers each user touched that day, with no detector at all, reaches 56.8%: the coarser unit measures the fan-out of the compromised accounts. Daily thresholds set from earlier days keep the alerts within budget for few detectors and policies (at best 4 of 16 policies for one detector). Among these ten detectors there is no evidence that ROC-AUC orders them by their campaign budgets, while a campaign-weighted average precision does. The Euler authors' own code, rerun on the same data, stays near its published AUC but reaches an average precision of 0.0079 and 0.0074 against the published 0.0155: not reproduced under the rule fixed in advance. A case study of one intrusion, reported with its limits.",
           stats: [
-            { label: "Campaigns detected within 10 alerts/day", value: "0 / 162" },
-            { label: "Best detector within 500 events/day", value: "7 / 162" },
-            { label: "User-days at 500/day: activity count vs best detector", value: "56.8% vs 51.2%" }
+            { label: "Campaigns detected within 10 alerts/day (seed 42)", value: "0 / 162" },
+            { label: "Best detector within 500 events/day (seed 42)", value: "6 / 162" },
+            { label: "User-days at 500/day: activity count vs best detector (source rarity)", value: "56.8% vs 50.6%" }
           ],
           links: [
-            { label: "Read version 2 (PDF)", href: "assets/authbench-paper.pdf" },
+            { label: "Read version 3 (PDF)", href: "assets/authbench-paper.pdf" },
+            { label: "Version 3 (DOI)", href: "https://doi.org/10.5281/zenodo.25190954" },
             { label: "Version 2 (DOI)", href: "https://doi.org/10.5281/zenodo.23687498" },
             { label: "Version 1 (DOI)", href: "https://doi.org/10.5281/zenodo.23159768" },
-            { label: "Code v2.1.0 (DOI)", href: "https://doi.org/10.5281/zenodo.23623196" },
+            { label: "Code v3.0.0 (DOI)", href: "https://doi.org/10.5281/zenodo.25190620" },
             { label: "Code & full results", href: "https://github.com/SaniAdamou14/AuthBench" }
           ]
         }
@@ -417,7 +418,7 @@ const CONTENT = {
           title: "AuthBench",
           category: "security",
           tags: ["Python", "PyTorch", "Machine Learning", "Statistiques", "LANL", "Détection d'anomalies"],
-          desc: "Un banc d'évaluation ouvert qui juge les détecteurs d'anomalies d'authentification comme un SOC les utilise : sous un budget d'alertes quotidien et un protocole sans fuite temporelle, en donnant à chaque campagne red-team le budget auquel elle est détectée pour la première fois, et en confrontant chaque résultat à un classement aléatoire et à une référence sans étiquettes. Exécuté sur le jeu de données LANL complet (1,05 milliard d'événements sur 58 jours) selon le protocole harmonisé de Larroche (2026), dont il reproduit exactement l'ensemble d'événements (369,6 M d'événements, 162 campagnes red-team), avec onze détecteurs et deux références, des règles et détecteurs d'anomalies jusqu'aux autoencodeurs et à une réimplémentation du détecteur sur graphe Euler. 387 tests automatisés, et l'intégration continue régénère chaque chiffre du rapport à partir des sorties du run.",
+          desc: "Un banc d'évaluation ouvert qui juge les détecteurs d'anomalies d'authentification comme un SOC les utilise : sous un budget d'alertes quotidien et un protocole sans fuite temporelle, en donnant à chaque campagne red-team le budget auquel elle est détectée pour la première fois, et en confrontant chaque résultat à un classement aléatoire et à une référence sans étiquettes. Exécuté sur le jeu de données LANL complet (1,05 milliard d'événements sur 58 jours) selon le protocole harmonisé de Larroche (2026), dont il reproduit exactement l'ensemble d'événements (369,6 M d'événements, 162 campagnes red-team), avec dix détecteurs (onze configurations) et deux références, des règles et détecteurs d'anomalies jusqu'aux autoencodeurs et à une réimplémentation du détecteur sur graphe Euler. 622 tests automatisés, et l'intégration continue régénère chaque chiffre du rapport à partir des sorties du run.",
           link: "https://github.com/SaniAdamou14/AuthBench"
         },
         {
@@ -497,23 +498,24 @@ const CONTENT = {
     research: {
       heading: "Recherche",
       kicker: "Recherche indépendante",
-      intro: "Un rapport technique indépendant, publié comme preprint. La version 2 (octobre 2026) est réécrite sur le run LANL complet du 22 octobre 2026 ; la soumission arXiv (cs.CR) attend le parrainage (endorsement) exigé d'un premier soumissionnaire.",
+      intro: "Un rapport technique indépendant, publié comme preprint. La version 3 (décembre 2026) ajoute un plan rendu public avant le run, la variance selon la graine d'ajustement et une relance du code des auteurs d'Euler ; la version 2 (octobre 2026) reste consultable. La soumission arXiv (cs.CR) attend le parrainage (endorsement) exigé d'un premier soumissionnaire.",
       items: [
         {
           title: "AuthBench: Temporally Leak-Free, Alert-Budget Evaluation of Authentication Anomaly Detectors",
           subtitle: "Avec une étude de cas sur LANL",
-          status: "Preprint, version 2 (octobre 2026) - les deux versions et le code sont archivés sur Zenodo (DOI)",
-          desc: "Les centres opérationnels de sécurité (SOC) n'examinent qu'un nombre limité d'alertes par jour, alors que les détecteurs d'anomalies d'authentification sont surtout comparés par des métriques sans seuil. Avec un protocole qui ne lit aucune étiquette, aucun détecteur ne place un événement de l'une des 162 campagnes red-team dans les 10 premières alertes d'une journée, et le meilleur en détecte 7 dans les 500. Classé par utilisateur-jour, le détecteur sur graphe Euler atteint 51,2 % des campagnes à 500 par jour - mais compter simplement le nombre de machines touchées par chaque utilisateur ce jour-là, sans aucun détecteur, atteint 56,8 % : l'unité plus grossière mesure l'étendue de l'activité des comptes compromis. Le ROC-AUC et l'AUC-PR ne classent pas les détecteurs selon leurs budgets de détection ; une précision moyenne pondérée par campagne, si. Le rapport relance aussi le code des auteurs d'Euler, qui reste proche de son AUC publiée mais sous la moitié de sa précision moyenne publiée avec sa configuration par défaut, et réconcilie les deux jeux de test arête par arête ; la configuration indiquée par les auteurs est le prochain run. Une étude de cas d'une seule intrusion, présentée avec ses limites.",
+          status: "Preprint, version 3 (décembre 2026) - toutes les versions et le code sont archivés sur Zenodo (DOI)",
+          desc: "Les centres opérationnels de sécurité (SOC) n'examinent qu'un nombre limité d'alertes par jour, alors que les détecteurs d'anomalies d'authentification sont surtout comparés par des métriques sans seuil. Avec un protocole qui ne lit aucune étiquette, aucun détecteur ne place un événement de l'une des 162 campagnes red-team dans les 10 premières alertes d'une journée, et le meilleur en détecte 6 dans les 500 (graine 42) ; sur cinq graines, deux ajustements (l'autoencodeur variationnel et la réimplémentation d'Euler) détectent une campagne dans les 10, à 6 et 9 alertes par jour. Classée par utilisateur-jour, la rareté de la source atteint 50,6 % des campagnes à 500 par jour - mais compter simplement le nombre de machines touchées par chaque utilisateur ce jour-là, sans aucun détecteur, atteint 56,8 % : l'unité plus grossière mesure l'étendue de l'activité des comptes compromis. Des seuils fixés chaque jour à partir des jours précédents maintiennent les alertes dans le budget pour peu de détecteurs et de politiques (au mieux 4 politiques sur 16 pour un détecteur). Parmi ces dix détecteurs, rien n'indique que le ROC-AUC les ordonne selon leurs budgets de détection, alors qu'une précision moyenne pondérée par campagne le fait. Le code des auteurs d'Euler, relancé sur les mêmes données, reste proche de son AUC publiée mais atteint une précision moyenne de 0,0079 et 0,0074 contre 0,0155 publiée : non reproduit selon la règle fixée à l'avance. Une étude de cas d'une seule intrusion, présentée avec ses limites.",
           stats: [
-            { label: "Campagnes détectées dans 10 alertes/jour", value: "0 / 162" },
-            { label: "Meilleur détecteur dans 500 événements/jour", value: "7 / 162" },
-            { label: "Utilisateurs-jours à 500/jour : comptage d'activité vs meilleur détecteur", value: "56,8 % vs 51,2 %" }
+            { label: "Campagnes détectées dans 10 alertes/jour (graine 42)", value: "0 / 162" },
+            { label: "Meilleur détecteur dans 500 événements/jour (graine 42)", value: "6 / 162" },
+            { label: "Utilisateurs-jours à 500/jour : comptage d'activité vs meilleur détecteur (rareté de la source)", value: "56,8 % vs 50,6 %" }
           ],
           links: [
-            { label: "Lire la version 2 (PDF)", href: "assets/authbench-paper.pdf" },
+            { label: "Lire la version 3 (PDF)", href: "assets/authbench-paper.pdf" },
+            { label: "Version 3 (DOI)", href: "https://doi.org/10.5281/zenodo.25190954" },
             { label: "Version 2 (DOI)", href: "https://doi.org/10.5281/zenodo.23687498" },
             { label: "Version 1 (DOI)", href: "https://doi.org/10.5281/zenodo.23159768" },
-            { label: "Code v2.1.0 (DOI)", href: "https://doi.org/10.5281/zenodo.23623196" },
+            { label: "Code v3.0.0 (DOI)", href: "https://doi.org/10.5281/zenodo.25190620" },
             { label: "Code et résultats complets", href: "https://github.com/SaniAdamou14/AuthBench" }
           ]
         }
